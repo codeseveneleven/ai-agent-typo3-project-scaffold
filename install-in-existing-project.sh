@@ -19,8 +19,6 @@ cat << EOF >> .gitignore
 # AI & Claude
 .claude
 .agents
-openspec/changes/
-openspec/specs/
 .mcp.json
 skills-lock.json
 
