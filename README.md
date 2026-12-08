@@ -25,18 +25,19 @@ Everything is wired up by one script, [`ai-setup.sh`](ai-setup.sh).
 1. [How the pieces fit together](#how-the-pieces-fit-together)
 2. [Requirements](#requirements)
 3. [Getting started](#getting-started)
-4. [What `ai-setup.sh` does](#what-ai-setupsh-does)
-5. [Repository layout](#repository-layout)
-6. [MCP servers](#mcp-servers)
-7. [Skills](#skills)
-8. [Working with an agent](#working-with-an-agent)
-9. [Rules for agents (`CLAUDE.md`)](#rules-for-agents-claudemd)
-10. [The CMS MCP server and workspaces](#the-cms-mcp-server-and-workspaces)
-11. [DDEV or local PHP](#ddev-or-local-php)
-12. [Commit conventions](#commit-conventions)
-13. [Turning the scaffold into your project](#turning-the-scaffold-into-your-project)
-14. [Customizing the scaffold](#customizing-the-scaffold)
-15. [Troubleshooting](#troubleshooting)
+4. [Adding the scaffold to an existing project](#adding-the-scaffold-to-an-existing-project)
+5. [What `ai-setup.sh` does](#what-ai-setupsh-does)
+6. [Repository layout](#repository-layout)
+7. [MCP servers](#mcp-servers)
+8. [Skills](#skills)
+9. [Working with an agent](#working-with-an-agent)
+10. [Rules for agents (`CLAUDE.md`)](#rules-for-agents-claudemd)
+11. [The CMS MCP server and workspaces](#the-cms-mcp-server-and-workspaces)
+12. [DDEV or local PHP](#ddev-or-local-php)
+13. [Commit conventions](#commit-conventions)
+14. [Turning the scaffold into your project](#turning-the-scaffold-into-your-project)
+15. [Customizing the scaffold](#customizing-the-scaffold)
+16. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -117,6 +118,40 @@ Start the agent from the project root. It picks up `CLAUDE.md`, `.mcp.json` and 
 automatically. Approve the MCP servers when asked (`typo3-dev-companion`, `CMS`, `Figma`,
 `PHPStorm`). A server that is not running (e.g. Figma when the desktop app is closed) is
 simply unavailable; the others keep working.
+
+## Adding the scaffold to an existing project
+
+If you already have a TYPO3 project, you do not need to clone this repository.
+[`install-in-existing-project.sh`](install-in-existing-project.sh) fetches the AI tooling
+into it. Run this **in the root folder of your project**:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/codeseveneleven/ai-agent-typo3-project-scaffold/refs/heads/main/install-in-existing-project.sh | bash
+```
+
+The script
+
+- downloads `.mcp-template.json`, `CLAUDE.md` and `ai-setup.sh`, skipping files that
+  already exist,
+- appends the AI-related entries (`.claude`, `.agents`, `.mcp.json`, `skills-lock.json`,
+  `openspec/changes/`, `openspec/specs/`) to `.gitignore`.
+
+It does not run the setup itself. Once TYPO3 is installed and set up, continue with:
+
+```bash
+bash ai-setup.sh
+```
+
+Before you run it:
+
+- Existing files are kept. If you already have a `CLAUDE.md`, merge in the rules you want
+  from [the scaffold's one](CLAUDE.md) yourself.
+- Run it only once, otherwise the `.gitignore` entries are appended again.
+- The `CMS` MCP server needs EXT:workspaces and `hn/typo3-mcp-server`. Add them if your
+  project does not have them:
+  `composer require typo3/cms-workspaces && composer require --dev hn/typo3-mcp-server`
+- Piping a download into `bash` runs it unseen. To read it first, open the link above in a
+  browser, or save it with `curl -fsSLO <url>`.
 
 ## What `ai-setup.sh` does
 
