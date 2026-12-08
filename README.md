@@ -139,7 +139,7 @@ The script
 It does not run the setup itself. Once TYPO3 is installed and set up, continue with:
 
 ```bash
-bash ai-setup.sh
+./ai-setup.sh
 ```
 
 Before you run it:

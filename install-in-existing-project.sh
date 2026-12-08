@@ -25,3 +25,5 @@ openspec/specs/
 skills-lock.json
 
 EOF
+
+chmod u+rx ai-setup.sh
