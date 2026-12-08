@@ -3,7 +3,7 @@
 ## Git
 1. **Committe niemals selbstständig.** Commits, Pushes, Merges, Rebases und Tags nur auf ausdrückliche Anweisung.
 2. Keine destruktiven Git-Befehle (`reset --hard`, `checkout -- .`, `clean -f`, `push --force`, Branch löschen) ohne Rückfrage.
-3. Wenn ein Commit gewünscht ist: Format `[BUGFIX] …`, `[TASK] …`, `[FEATURE] …` (englisch, Imperativ); `[skip-ci]` nur auf Anweisung. Benutze das das offizielle TYPO3 Template wie es hier definiert ist: `https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ApiOverview/VersionControl/Index.md`. Falls der PHPStorm MCP Server konfiguriert ist schau im Task Context nach der Ticket ID und verwende diese als Referenz.
+3. Wenn ein Commit gewünscht ist: Format `[BUGFIX] …`, `[TASK] …`, `[FEATURE] …` (englisch, Imperativ); `[skip-ci]` nur auf Anweisung. Benutze das offizielle TYPO3 Template wie es hier definiert ist: `https://docs.typo3.org/m/typo3/guide-contributionworkflow/main/en-us/Appendix/CommitMessage.md`. Falls der PHPStorm MCP Server konfiguriert ist schau im Task Context nach der Ticket ID und verwende diese als Referenz.
 
 ## Arbeitsweise
 4. Nur das ändern, worum gebeten wurde – kein ungefragtes Refactoring, keine Umformatierung fremden Codes.
